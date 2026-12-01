@@ -50,12 +50,12 @@ def build_job_document(row: dict) -> dict:
 
         "organisation": {
             "name": get_value(row, "company_name"),
-            #"department": get_value(row, "department"), No department for reed data
+            "department": None, #No department for reed data
         },
 
         "employment": {
             "contract_type": get_value(row, "job_type"),
-            #"working_pattern": get_value(row, "working_pattern"),Not applicable for reed data
+            "working_pattern": None, #Not applicable for reed data
             "salary": {
                 "minimum": None,
                 "maximum": None,
@@ -68,14 +68,15 @@ def build_job_document(row: dict) -> dict:
 
         "location": {
             "town": get_value(row, "city"),
-            #"postcode": get_value(row, "json_address_postcode"),
-            #"latitude": get_value(row, "json_lat"),
-            #"longitude": get_value(row, "json_lng"),
-            ## For the Reed dataset, we only have the city information. Postcode, latitude, and longitude are not available.
+            "postcode": None,  # Not available in the Reed dataset
+            "latitude": None,  # Not available in the Reed dataset
+            "longitude": None,  # Not available in the Reed dataset
+            ## For the Reed dataset, we only have the city information. Postcode, latitude, and longitude are not available. We can consider using a geocoding service to derive latitude and longitude from the city name if needed in the future.
         },
 
         "dates": {
             "published": get_value(row, "post_date"),
+            "closing": None, # Not available in the Reed dataset
             
         },
         # Metadata is currently hard-coded for the initial reed implementation.
