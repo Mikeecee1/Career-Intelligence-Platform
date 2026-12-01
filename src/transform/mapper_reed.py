@@ -19,6 +19,19 @@ def normalise_value(value):
 def get_value(row: dict, field: str):
     return normalise_value(row.get(field))
 
+# Map requirements field to a list of strings, ensuring consistent output regardless of input format.
+def get_requirements(row: dict) -> list:
+    value = get_value(row, "job_requirements")
+
+    if value is None:
+        return []
+
+    if isinstance(value, list):
+        return value
+
+    return [value]
+
+
 #document mapping functions
 
 def build_job_document(row: dict) -> dict:
@@ -43,9 +56,14 @@ def build_job_document(row: dict) -> dict:
         "employment": {
             "contract_type": get_value(row, "job_type"),
             #"working_pattern": get_value(row, "working_pattern"),Not applicable for reed data
-            "salary":  get_value(row, "salary_offered"),
-            
-            
+            "salary": {
+                "minimum": None,
+                "maximum": None,
+                "pay_band": None,
+                "pay_scheme": None,
+                "raw": get_value(row, "salary_offered"),
+            },
+              
         },
 
         "location": {
