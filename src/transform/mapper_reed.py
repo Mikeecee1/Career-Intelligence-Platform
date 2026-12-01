@@ -45,7 +45,7 @@ def build_job_document(row: dict) -> dict:
             "id": None,
             "title": get_value(row, "job_title"),
             "description": get_value(row, "job_description"),
-            "requirements": [],
+            "requirements": get_requirements(row),
         },
 
         "organisation": {
