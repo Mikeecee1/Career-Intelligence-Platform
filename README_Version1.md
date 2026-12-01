@@ -295,7 +295,7 @@ Career-Intelligence-Platform/
 ├── src/
 │   ├── analytics/
 │   ├── clean/
-│   │   └── clean.py
+│   │   └── nhs_cleaner.py
 │   ├── config.py
 │   ├── database/
 │   │   ├── connection.py
@@ -309,7 +309,7 @@ Career-Intelligence-Platform/
 │   ├── profile/
 │   │   └── reports.py
 │   ├── transform/
-│   │   └── mapper.py
+│   │   └── mapper_nhs.py
 │   ├── utils/
 │   └── validation/
 │       └── validator.py
