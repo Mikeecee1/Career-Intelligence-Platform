@@ -48,6 +48,7 @@ def build_job_document(row: dict) -> dict:
                 "maximum": get_value(row, "json_salary_max"),
                 "pay_band": get_value(row, "pay_band"),
                 "pay_scheme": get_value(row, "pay_scheme"),
+                "raw": None,  # Not provided in the NHS dataset
             },
         },
 
